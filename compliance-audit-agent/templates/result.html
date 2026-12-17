@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Compliance Analysis Results</h1>
+
+        <h2>Document: {{ filename }}</h2>
+
+        <h2>Compliance Checking</h2>
+        <table>
+            <tr>
+                <th>Requirement</th>
+                <th>Status</th>
+            </tr>
+            {% for item in compliance_results %}
+            <tr>
+                <td>{{ item.requirement }}</td>
+                <td class="{{ 'success' if item.compliant else 'danger' }}">
+                    {{ item.status }}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <h2>Risk Analysis</h2>
+        {% for risk in risks %}
+        <div class="risk-card">
+            <h3>{{ risk.area }}</h3>
+            <p>Risk Level:
+                <strong class="{{ 'success' if risk.risk_level == 'Low' else 'danger' }}">
+                    {{ risk.risk_level }}
+                </strong>
+            </p>
+            <p>{{ risk.description }}</p>
+        </div>
+        {% endfor %}
+
+        <a class="button"
+           href="{{ url_for('download_report', filename=report_name) }}">
+           Download Audit Report
+        </a>
+
+        <br><br>
+        <a href="/">Analyze Another Document</a>
+    </div>
+</body>
+</html>
